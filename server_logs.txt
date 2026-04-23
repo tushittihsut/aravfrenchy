@@ -1,0 +1,29 @@
+
+> frenchy@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.3
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 5.5s
+ ○ Compiling / ...
+ ✓ Compiled / in 8s (1185 modules)
+ ⨯ components\FrenchyScene.tsx (70:32) @ renderFrame
+ ⨯ ReferenceError: Cannot access 'renderFrame' before initialization
+    at FrenchyScene (./components/FrenchyScene.tsx:74:9)
+digest: "971630302"
+[0m [90m 68 |[39m[0m
+[0m [90m 69 |[39m     [36mreturn[39m () [33m=>[39m window[33m.[39mremoveEventListener([32m"resize"[39m[33m,[39m handleResize)[33m;[39m[0m
+[0m[31m[1m>[22m[39m[90m 70 |[39m   }[33m,[39m [isReady[33m,[39m smoothProgress[33m,[39m renderFrame])[33m;[39m[0m
+[0m [90m    |[39m                                [31m[1m^[22m[39m[0m
+[0m [90m 71 |[39m[0m
+[0m [90m 72 |[39m   [36mconst[39m renderFrame [33m=[39m useCallback((index[33m:[39m number) [33m=>[39m {[0m
+[0m [90m 73 |[39m     [36mif[39m ([33m![39mcanvasRef[33m.[39mcurrent [33m||[39m [33m![39mimagesRef[33m.[39mcurrent[index]) [36mreturn[39m[33m;[39m[0m
+ GET / 500 in 8434ms
+ ✓ Compiled in 672ms (596 modules)
+ ✓ Compiled in 612ms (1176 modules)
+ GET / 200 in 286ms
+ GET / 200 in 69ms
+ GET / 200 in 156ms
+ GET / 200 in 79ms
