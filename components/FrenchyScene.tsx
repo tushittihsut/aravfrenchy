@@ -61,10 +61,15 @@ export default function FrenchyScene() {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // object-fit contain logic
+    // object-fit logic
     const hRatio = canvas.width / img.width;
     const vRatio = canvas.height / img.height;
-    const ratio = Math.min(hRatio, vRatio);
+    let ratio = Math.min(hRatio, vRatio);
+
+    // On mobile screens, scale the image up slightly so it doesn't look too small
+    if (canvas.width < 768) {
+      ratio = ratio * 1.5; 
+    }
 
     const centerShift_x = (canvas.width - img.width * ratio) / 2;
     const centerShift_y = (canvas.height - img.height * ratio) / 2;
@@ -152,26 +157,26 @@ export default function FrenchyScene() {
 
         {/* Beat A — 0–20% */}
         <motion.div className="absolute top-1/2 left-0 w-full -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10" style={{ opacity: getOpacity(0, 0.2), y: getY(0, 0.2) }}>
-          <h2 className="text-7xl md:text-9xl font-light tracking-tight text-white/90 mb-6 drop-shadow-2xl">FRENCHY</h2>
-          <p className="text-xl md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Where Every Layer Tells a Story</p>
+          <h2 className="text-5xl md:text-8xl lg:text-9xl font-light tracking-tight text-white/90 mb-4 md:mb-6 drop-shadow-2xl">FRENCHY</h2>
+          <p className="text-lg md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Where Every Layer Tells a Story</p>
         </motion.div>
 
         {/* Beat B — 25–45% */}
         <motion.div className="absolute top-1/2 left-0 w-full -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10" style={{ opacity: getOpacity(0.25, 0.45), y: getY(0.25, 0.45) }}>
-          <h2 className="text-7xl md:text-9xl font-light tracking-tight text-white/90 mb-6 drop-shadow-2xl">Crafted in Layers</h2>
-          <p className="text-xl md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Flaky, buttery croissants baked to perfection</p>
+          <h2 className="text-4xl md:text-8xl lg:text-9xl font-light tracking-tight text-white/90 mb-4 md:mb-6 drop-shadow-2xl">Crafted in Layers</h2>
+          <p className="text-lg md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Flaky, buttery croissants baked to perfection</p>
         </motion.div>
 
         {/* Beat C — 50–70% */}
         <motion.div className="absolute top-1/2 left-0 w-full -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10" style={{ opacity: getOpacity(0.5, 0.7), y: getY(0.5, 0.7) }}>
-          <h2 className="text-7xl md:text-9xl font-light tracking-tight text-white/90 mb-6 drop-shadow-2xl">Indulgence Inside</h2>
-          <p className="text-xl md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Rich vanilla ice cream, smooth and melting</p>
+          <h2 className="text-4xl md:text-8xl lg:text-9xl font-light tracking-tight text-white/90 mb-4 md:mb-6 drop-shadow-2xl">Indulgence Inside</h2>
+          <p className="text-lg md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Rich vanilla ice cream, smooth and melting</p>
         </motion.div>
 
         {/* Beat D — 75–95% */}
         <motion.div className="absolute top-1/2 left-0 w-full -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10" style={{ opacity: getOpacity(0.75, 0.95), y: getY(0.75, 0.95) }}>
-          <h2 className="text-7xl md:text-9xl font-light tracking-tight text-white/90 mb-6 drop-shadow-2xl">Visit Frenchy</h2>
-          <p className="text-xl md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Taste the Art</p>
+          <h2 className="text-5xl md:text-8xl lg:text-9xl font-light tracking-tight text-white/90 mb-4 md:mb-6 drop-shadow-2xl">Visit Frenchy</h2>
+          <p className="text-lg md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Taste the Art</p>
         </motion.div>
       </div>
     </div>

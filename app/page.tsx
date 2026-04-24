@@ -11,10 +11,10 @@ export default function Home() {
       <FrenchyScene />
       
       {/* New Content Below the Scrollytelling */}
-      <div className="relative z-20 bg-[#050505] w-full pt-32 pb-48 px-6 overflow-hidden">
+      <div className="relative z-20 bg-[#050505] w-full pt-16 md:pt-32 pb-24 md:pb-48 px-4 md:px-6 overflow-hidden">
         
         {/* Signature Items Section */}
-        <section className="max-w-7xl mx-auto mb-48">
+        <section className="max-w-7xl mx-auto mb-32 md:mb-48">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -22,10 +22,10 @@ export default function Home() {
             transition={{ duration: 1 }}
             className="text-center mb-24"
           >
-            <h2 className="text-4xl md:text-6xl font-light tracking-tight text-white">
+            <h2 className="text-3xl md:text-6xl font-light tracking-tight text-white px-2">
               Signature Creations
             </h2>
-            <p className="text-white/50 mt-6 max-w-2xl mx-auto font-light">
+            <p className="text-white/50 mt-4 md:mt-6 max-w-2xl mx-auto font-light text-sm md:text-base px-4">
               Our bestselling masterpieces, crafted daily in limited quantities.
             </p>
           </motion.div>
@@ -41,14 +41,14 @@ export default function Home() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.8, delay: i * 0.2 }}
-                className="group relative aspect-[4/5] bg-white/5 border border-white/10 flex flex-col justify-end p-8 hover:bg-white/10 transition-colors cursor-pointer overflow-hidden"
+                transition={{ duration: 0.8, delay: i * 0.1 }}
+                className="group relative aspect-square md:aspect-[4/5] bg-white/5 border border-white/10 flex flex-col justify-end p-6 md:p-8 hover:bg-white/10 transition-colors cursor-pointer overflow-hidden"
               >
                 {/* Subtle grain overlay */}
                 <div className="absolute inset-0 opacity-20 mix-blend-overlay bg-[url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png')] bg-cover"></div>
                 <div className="relative z-10">
-                  <h3 className="text-2xl text-white font-light mb-3">{item.name}</h3>
-                  <p className="text-white/60 font-light text-sm">{item.desc}</p>
+                  <h3 className="text-xl md:text-2xl text-white font-light mb-2 md:mb-3">{item.name}</h3>
+                  <p className="text-white/60 font-light text-xs md:text-sm">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -56,8 +56,8 @@ export default function Home() {
         </section>
 
         {/* Founder Section */}
-        <section className="max-w-7xl mx-auto mb-48">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <section className="max-w-7xl mx-auto mb-32 md:mb-48">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -66,12 +66,12 @@ export default function Home() {
               className="space-y-8"
             >
               <div>
-                <span className="text-white/40 uppercase tracking-[0.3em] text-sm">The Visionary</span>
-                <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white mt-4">
+                <span className="text-white/40 uppercase tracking-[0.3em] text-xs md:text-sm">The Visionary</span>
+                <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mt-2 md:mt-4">
                   Arav
                 </h2>
               </div>
-              <div className="space-y-6 text-white/60 font-light text-base md:text-lg leading-relaxed">
+              <div className="space-y-4 md:space-y-6 text-white/60 font-light text-sm md:text-lg leading-relaxed">
                 <p>
                   Arav's journey began in the bustling kitchens of Lyon, where mastering the delicate art of lamination became an obsession.
                 </p>
@@ -103,12 +103,12 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1 }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white">
+            <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white">
               Find Us
             </h2>
-            <p className="text-white/50 mt-4 max-w-xl mx-auto font-light">
+            <p className="text-white/50 mt-3 md:mt-4 max-w-xl mx-auto font-light text-sm md:text-base px-4">
               Visit our flagship store in the heart of the city.
             </p>
           </motion.div>
@@ -118,7 +118,7 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1.5 }}
-            className="w-full aspect-[21/9] bg-white/5 border border-white/10 relative flex items-center justify-center overflow-hidden"
+            className="w-full aspect-[4/3] md:aspect-[21/9] bg-white/5 border border-white/10 relative flex items-center justify-center overflow-hidden"
           >
             <div className="absolute inset-0 opacity-10 mix-blend-overlay bg-[url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png')] bg-cover"></div>
             <div className="text-white/30 font-light tracking-widest uppercase text-sm flex flex-col items-center gap-4">
