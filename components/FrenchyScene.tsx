@@ -109,6 +109,13 @@ export default function FrenchyScene() {
     }
   });
 
+  const getOpacity = (start: number, end: number) => {
+    return useTransform(smoothProgress, [start, start + 0.05, end - 0.05, end], [0, 1, 1, 0]);
+  };
+  const getY = (start: number, end: number) => {
+    return useTransform(smoothProgress, [start, start + 0.05, end - 0.05, end], [20, 0, 0, -20]);
+  };
+
   return (
     <div ref={containerRef} className="relative w-full" style={{ height: "400vh" }}>
       {!isReady && (
@@ -132,7 +139,7 @@ export default function FrenchyScene() {
         
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
           style={{ opacity: useTransform(smoothProgress, [0, 0.1], [1, 0]) }}
         >
           <div className="text-white/50 text-xs uppercase tracking-[0.3em]">Scroll to Explore</div>
@@ -141,6 +148,30 @@ export default function FrenchyScene() {
             animate={{ scaleY: [0, 1, 0], translateY: [0, 0, 20] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           />
+        </motion.div>
+
+        {/* Beat A — 0–20% */}
+        <motion.div className="absolute top-1/2 left-0 w-full -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10" style={{ opacity: getOpacity(0, 0.2), y: getY(0, 0.2) }}>
+          <h2 className="text-7xl md:text-9xl font-light tracking-tight text-white/90 mb-6 drop-shadow-2xl">FRENCHY</h2>
+          <p className="text-xl md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Where Every Layer Tells a Story</p>
+        </motion.div>
+
+        {/* Beat B — 25–45% */}
+        <motion.div className="absolute top-1/2 left-0 w-full -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10" style={{ opacity: getOpacity(0.25, 0.45), y: getY(0.25, 0.45) }}>
+          <h2 className="text-7xl md:text-9xl font-light tracking-tight text-white/90 mb-6 drop-shadow-2xl">Crafted in Layers</h2>
+          <p className="text-xl md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Flaky, buttery croissants baked to perfection</p>
+        </motion.div>
+
+        {/* Beat C — 50–70% */}
+        <motion.div className="absolute top-1/2 left-0 w-full -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10" style={{ opacity: getOpacity(0.5, 0.7), y: getY(0.5, 0.7) }}>
+          <h2 className="text-7xl md:text-9xl font-light tracking-tight text-white/90 mb-6 drop-shadow-2xl">Indulgence Inside</h2>
+          <p className="text-xl md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Rich vanilla ice cream, smooth and melting</p>
+        </motion.div>
+
+        {/* Beat D — 75–95% */}
+        <motion.div className="absolute top-1/2 left-0 w-full -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10" style={{ opacity: getOpacity(0.75, 0.95), y: getY(0.75, 0.95) }}>
+          <h2 className="text-7xl md:text-9xl font-light tracking-tight text-white/90 mb-6 drop-shadow-2xl">Visit Frenchy</h2>
+          <p className="text-xl md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">Taste the Art</p>
         </motion.div>
       </div>
     </div>

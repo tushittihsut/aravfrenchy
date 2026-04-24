@@ -1,100 +1,134 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import FrenchyScene from "@/components/FrenchyScene";
-import { useScroll, useTransform, motion, MotionValue } from "framer-motion";
-
-function ScrollText({
-  start,
-  end,
-  title,
-  subtitle,
-  scrollYProgress,
-}: {
-  start: number;
-  end: number;
-  title: string;
-  subtitle: string;
-  scrollYProgress: MotionValue<number>;
-}) {
-  const fadeInStart = start;
-  const fadeInEnd = start + 0.05;
-  const fadeOutStart = end - 0.05;
-  const fadeOutEnd = end;
-
-  const opacity = useTransform(
-    scrollYProgress,
-    [fadeInStart, fadeInEnd, fadeOutStart, fadeOutEnd],
-    [0, 1, 1, 0]
-  );
-
-  const y = useTransform(
-    scrollYProgress,
-    [fadeInStart, fadeInEnd, fadeOutStart, fadeOutEnd],
-    [20, 0, 0, -20]
-  );
-
-  return (
-    <motion.div
-      className="fixed top-1/2 left-0 w-full -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 pointer-events-none z-10"
-      style={{ opacity, y }}
-    >
-      <h2 className="text-7xl md:text-9xl font-light tracking-tight text-white/90 mb-6 drop-shadow-2xl">
-        {title}
-      </h2>
-      <p className="text-xl md:text-2xl text-white/60 font-light tracking-wide max-w-2xl mx-auto drop-shadow-md">
-        {subtitle}
-      </p>
-    </motion.div>
-  );
-}
+import { motion } from "framer-motion";
 
 export default function Home() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
   return (
-    <main ref={containerRef} className="relative bg-[#050505]">
+    <main className="relative bg-[#050505]">
+      {/* 400vh Scrollytelling Intro */}
       <FrenchyScene />
       
-      {/* Beat A — 0–20% */}
-      <ScrollText
-        start={0}
-        end={0.2}
-        title="FRENCHY"
-        subtitle="Where Every Layer Tells a Story"
-        scrollYProgress={scrollYProgress}
-      />
+      {/* New Content Below the Scrollytelling */}
+      <div className="relative z-20 bg-[#050505] w-full pt-32 pb-48 px-6 overflow-hidden">
+        
+        {/* Signature Items Section */}
+        <section className="max-w-7xl mx-auto mb-48">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1 }}
+            className="text-center mb-24"
+          >
+            <h2 className="text-4xl md:text-6xl font-light tracking-tight text-white">
+              Signature Creations
+            </h2>
+            <p className="text-white/50 mt-6 max-w-2xl mx-auto font-light">
+              Our bestselling masterpieces, crafted daily in limited quantities.
+            </p>
+          </motion.div>
 
-      {/* Beat B — 25–45% */}
-      <ScrollText
-        start={0.25}
-        end={0.45}
-        title="Crafted in Layers"
-        subtitle="Flaky, buttery croissants baked to perfection"
-        scrollYProgress={scrollYProgress}
-      />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { name: "The Frenchy Croissant Swirl", desc: "Madagascar vanilla layered with buttery croissant flakes." },
+              { name: "Pain au Chocolat Noir", desc: "Valrhona chocolate batons encased in signature dough." },
+              { name: "Café Noisette Supreme", desc: "Hazelnut praline infused with single-origin espresso." }
+            ].map((item, i) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.8, delay: i * 0.2 }}
+                className="group relative aspect-[4/5] bg-white/5 border border-white/10 flex flex-col justify-end p-8 hover:bg-white/10 transition-colors cursor-pointer overflow-hidden"
+              >
+                {/* Subtle grain overlay */}
+                <div className="absolute inset-0 opacity-20 mix-blend-overlay bg-[url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png')] bg-cover"></div>
+                <div className="relative z-10">
+                  <h3 className="text-2xl text-white font-light mb-3">{item.name}</h3>
+                  <p className="text-white/60 font-light text-sm">{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
 
-      {/* Beat C — 50–70% */}
-      <ScrollText
-        start={0.5}
-        end={0.7}
-        title="Indulgence Inside"
-        subtitle="Rich vanilla ice cream, smooth and melting"
-        scrollYProgress={scrollYProgress}
-      />
+        {/* Founder Section */}
+        <section className="max-w-7xl mx-auto mb-48">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1 }}
+              className="space-y-8"
+            >
+              <div>
+                <span className="text-white/40 uppercase tracking-[0.3em] text-sm">The Visionary</span>
+                <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white mt-4">
+                  Arav
+                </h2>
+              </div>
+              <div className="space-y-6 text-white/60 font-light text-base md:text-lg leading-relaxed">
+                <p>
+                  Arav's journey began in the bustling kitchens of Lyon, where mastering the delicate art of lamination became an obsession.
+                </p>
+                <p>
+                  Returning home, Arav spent two years perfecting the exact ratio of butter to flour that would allow a croissant to maintain its shattering crispness even when paired with frozen elements. FRENCHY is the culmination of this obsessive pursuit.
+                </p>
+              </div>
+            </motion.div>
 
-      {/* Beat D — 75–95% */}
-      <ScrollText
-        start={0.75}
-        end={0.95}
-        title="Visit Frenchy"
-        subtitle="Taste the Art"
-        scrollYProgress={scrollYProgress}
-      />
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 1 }}
+              className="aspect-square bg-white/5 border border-white/10 relative flex items-center justify-center overflow-hidden"
+            >
+              <div className="absolute inset-0 opacity-10 mix-blend-overlay bg-[url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png')] bg-cover"></div>
+              <div className="text-white/20 font-light tracking-widest uppercase text-sm">
+                Arav in the Kitchen
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Interactive Map Section Placeholder */}
+        <section className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white">
+              Find Us
+            </h2>
+            <p className="text-white/50 mt-4 max-w-xl mx-auto font-light">
+              Visit our flagship store in the heart of the city.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.5 }}
+            className="w-full aspect-[21/9] bg-white/5 border border-white/10 relative flex items-center justify-center overflow-hidden"
+          >
+            <div className="absolute inset-0 opacity-10 mix-blend-overlay bg-[url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png')] bg-cover"></div>
+            <div className="text-white/30 font-light tracking-widest uppercase text-sm flex flex-col items-center gap-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Interactive Map View</span>
+            </div>
+          </motion.div>
+        </section>
+
+      </div>
     </main>
   );
 }

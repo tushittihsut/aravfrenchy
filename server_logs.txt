@@ -27,3 +27,8 @@ digest: "971630302"
  GET / 200 in 69ms
  GET / 200 in 156ms
  GET / 200 in 79ms
+ ✓ Compiled in 4s (596 modules)
+ ✓ Compiled in 238ms (596 modules)
+ ✓ Compiled in 1991ms (1222 modules)
+ ✓ Compiled in 730ms (1222 modules)
+ ✓ Compiled in 614ms (1208 modules)
